@@ -1,0 +1,15 @@
+# netlify.toml — Configuration du déploiement Netlify
+ 
+[build]
+  publish = "."                          # Dossier racine contenant index.html
+  functions = "netlify/functions"        # Dossier des fonctions serverless
+ 
+[functions]
+  node_bundler = "esbuild"              # Bundler moderne, plus rapide
+ 
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
